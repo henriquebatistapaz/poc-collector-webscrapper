@@ -33,7 +33,7 @@ public final class UrlSafety {
   }
 
   public static void validateResolvedAddress(String address) {
-    validateResolvedAddress(address, InetAddress::getAllByName);
+    validateResolvedAddress(address, host -> InetAddress.getAllByName(host));
   }
 
   static void validateResolvedAddress(String host, AddressResolver resolver) {
@@ -58,7 +58,7 @@ public final class UrlSafety {
     InetAddress[] resolve(String host) throws UnknownHostException;
   }
 
-  private static boolean isReservedV4(byte[] ip) {
+  static boolean isReservedV4(byte[] ip) {
     if (ip.length != 4) return false;
     int first = Byte.toUnsignedInt(ip[0]);
     int second = Byte.toUnsignedInt(ip[1]);
@@ -67,12 +67,12 @@ public final class UrlSafety {
         || (first == 100 && second >= 64 && second <= 127)
         || (first == 169 && second == 254)
         || (first == 172 && second >= 16 && second <= 31)
-        || (first == 192 && (second == 0 || (second == 0 && third == 2) || (second == 88 && third == 99) || second == 168))
+        || (first == 192 && (second == 0 || (second == 88 && third == 99) || second == 168))
         || (first == 198 && (second == 18 || second == 19 || (second == 51 && third == 100)))
         || (first == 203 && second == 0 && third == 113);
   }
 
-  private static boolean isReservedV6(byte[] ip) {
+  static boolean isReservedV6(byte[] ip) {
     if (ip.length != 16) return false;
     int first = Byte.toUnsignedInt(ip[0]);
     int second = Byte.toUnsignedInt(ip[1]);

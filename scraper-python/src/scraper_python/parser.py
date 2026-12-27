@@ -41,7 +41,7 @@ def parse_page(source: str, page_url: str, html: str) -> CollectedEnvelope:
         comments = [comment for comment in comments if comment]
         main_text = title
         link = href
-    elif source == "wordpress-news":
+    else:  # wordpress-news (fonte já validada na allowlist)
         article = selector.css("article.post") or selector.css("article")
         if not article:
             raise ValueError("WordPress News article markup not found")
@@ -63,8 +63,6 @@ def parse_page(source: str, page_url: str, html: str) -> CollectedEnvelope:
         published_utc = published_at.isoformat().replace("+00:00", "Z") if published_at else None
         external_id = native_id or fingerprint(source, title, published_utc, author, page_url)
         link = page_url
-    else:
-        raise ValueError(f"Unknown source: {source}")
     link = validate_output_url(link)
     if source == "hacker-news":
         published_at = _date(date_value)

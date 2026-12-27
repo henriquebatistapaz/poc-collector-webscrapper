@@ -9,3 +9,5 @@ __pycache__/
 # Local output and secrets
 .env*
 *.log
+
+.coverage
