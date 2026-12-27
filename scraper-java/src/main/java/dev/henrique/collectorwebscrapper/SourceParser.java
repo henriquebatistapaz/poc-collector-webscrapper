@@ -38,7 +38,7 @@ public final class SourceParser {
       if (externalId.isBlank()) externalId = Identity.fingerprint(source, title, publishedAt, author, pageUrl);
       mainText = title;
       for (Element comment : doc.select(".comment-tree .commtext")) if (!comment.text().isBlank()) comments.add(comment.text());
-    } else if (source.equals("wordpress-news")) {
+    } else {
       Element article = doc.selectFirst("article.post");
       if (article == null) article = doc.selectFirst("article");
       Element titleElement = article == null ? null : article.selectFirst(".entry-title");
@@ -56,7 +56,7 @@ public final class SourceParser {
       author = article.select("a[rel=author]").text();
       mainText = content.text();
       for (Element comment : article.select(".comment-content")) if (!comment.text().isBlank()) comments.add(comment.text());
-    } else throw new IllegalArgumentException("Unknown source: " + source);
+    }
     link = UrlSafety.validateOutputUrl(link).toString();
     if (title.isBlank()) throw new IllegalArgumentException("Item title is empty");
     var item = new CollectedItemInput(source, externalId, title, link, publishedAt);
