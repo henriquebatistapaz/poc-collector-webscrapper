@@ -17,7 +17,7 @@ public final class Cli {
     }
     List<CollectedEnvelope> parsed = new ArrayList<>();
     for (int i = 2; i < args.length; i += 2) {
-      parsed.add(SourceParser.parse(args[1], args[i], Files.readString(Path.of(args[i + 1]), StandardCharsets.UTF_8)));
+      parsed.add(SourceParser.parse(args[1], args[i], readBounded(Path.of(args[i + 1]))));
     }
     var mapper = new ObjectMapper();
     var out = new PrintStream(System.out, true, StandardCharsets.UTF_8);
@@ -25,5 +25,13 @@ public final class Cli {
       out.println(mapper.writeValueAsString(envelope));
     }
     return 0;
+  }
+  // Lê no máximo teto+1 bytes: arquivo gigante não estoura a memória antes
+  // de o SourceParser rejeitar pelo tamanho.
+  private static String readBounded(Path path) throws Exception {
+    try (var input = Files.newInputStream(path)) {
+      return new String(input.readNBytes(SourceAccessPolicy.MAX_RESPONSE_BYTES + 1),
+          StandardCharsets.UTF_8);
+    }
   }
 }
