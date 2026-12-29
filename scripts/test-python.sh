@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-exec "$root/scraper-python/.venv/bin/python" -m pytest -q "$root/scraper-python/tests"
+cd "$root/scraper-python"
+"$root/scraper-python/.venv/bin/python" -m coverage run -m pytest -q tests
+exec "$root/scraper-python/.venv/bin/python" -m coverage report

@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=9.0.3,<10", "jsonschema>=4.23,<5"]
+dev = ["pytest>=9.0.3,<10", "jsonschema>=4.23,<5", "coverage>=7.6,<8"]
 
 [project.scripts]
 webscrapper = "scraper_python.main:main"
@@ -22,3 +22,11 @@ testpaths = ["tests"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.coverage.run]
+branch = true
+source = ["src/scraper_python"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
