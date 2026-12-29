@@ -4,7 +4,7 @@ import sys
 
 import pytest
 
-from scraper_python.main import main
+from scraper_python.main import _read_bounded, main
 from scraper_python.parser import parse_page
 from scraper_python.policy import (
     FetchStatus, RobotsRules, classify, detail_pages, same_origin_redirect,
@@ -185,3 +185,13 @@ def test_resolved_addresses_empty_public_and_non_public():
     for address in ["0.0.0.0", "224.0.0.1", "240.0.0.1", "192.168.0.1", "::1"]:
         with pytest.raises(ValueError, match="não é público"):
             validate_resolved_addresses({address})
+
+
+def test_read_bounded_rejects_oversized_file_without_loading_it_all(tmp_path):
+    big = tmp_path / "big.html"
+    big.write_bytes(b"x" * 2_000_001)
+    with pytest.raises(ValueError, match="size limit"):
+        _read_bounded(big)
+    small = tmp_path / "small.html"
+    small.write_text("<html>ok</html>", encoding="utf-8")
+    assert _read_bounded(small) == "<html>ok</html>"

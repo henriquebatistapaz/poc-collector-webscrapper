@@ -4,6 +4,15 @@ from pathlib import Path
 
 from .identity import deduplicate_envelopes
 from .parser import parse_page
+from .policy import MAX_RESPONSE_BYTES
+
+
+def _read_bounded(path: Path) -> str:
+    with path.open("rb") as handle:
+        data = handle.read(MAX_RESPONSE_BYTES + 1)
+    if len(data) > MAX_RESPONSE_BYTES:
+        raise ValueError("Response exceeds size limit")
+    return data.decode("utf-8")
 
 
 def main() -> int:
@@ -15,7 +24,7 @@ def main() -> int:
     if len(args.url) != len(args.input):
         parser.error("cada --url precisa corresponder a um --input")
     try:
-        envelopes = [parse_page(args.source, url, path.read_text())
+        envelopes = [parse_page(args.source, url, _read_bounded(path))
                      for url, path in zip(args.url, args.input)]
     except Exception as exc:
         print(f"parse failed: {type(exc).__name__}", file=sys.stderr)

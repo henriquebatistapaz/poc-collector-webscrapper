@@ -16,7 +16,7 @@ coverage==7.18.0
 cryptography==50.0.2
 cssselect==1.6.0
 defusedxml==0.7.1
-filelock==4.2.10
+filelock==4.3.0
 formerly==0.1.0
 frostwork==0.2.2
 frozenlist==1.8.0
