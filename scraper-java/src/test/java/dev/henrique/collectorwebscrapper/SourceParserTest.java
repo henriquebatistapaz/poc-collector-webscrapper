@@ -13,8 +13,9 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
-import com.networknt.schema.JsonSchemaFactory;
-import com.networknt.schema.SpecVersion;
+import com.networknt.schema.InputFormat;
+import com.networknt.schema.SchemaRegistry;
+import com.networknt.schema.SpecificationVersion;
 import org.junit.jupiter.api.Test;
 
 class SourceParserTest {
@@ -120,9 +121,9 @@ class SourceParserTest {
   void validatesEnvelopeAgainstSharedSchema() throws Exception {
     var html = Files.readString(Path.of("../contracts/fixtures/wordpress-news-item.html"));
     var envelope = SourceParser.parse("wordpress-news", "https://wordpress.org/news/2026/11/exemplo/", html);
-    var schema = JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V202012)
-        .getSchema(Path.of("../contracts/envelope-v1.schema.json").toUri());
-    var errors = schema.validate(mapper.valueToTree(envelope));
+    var schema = SchemaRegistry.withDefaultDialect(SpecificationVersion.DRAFT_2020_12)
+        .getSchema(Files.readString(Path.of("../contracts/envelope-v1.schema.json")));
+    var errors = schema.validate(mapper.writeValueAsString(envelope), InputFormat.JSON);
     assertTrue(errors.isEmpty(), errors.toString());
   }
 
