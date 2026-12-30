@@ -1,0 +1,17 @@
+# Atualizações de dependências: PRs semanais, sem deploy automático.
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /scraper-java
+    schedule:
+      interval: weekly
+    groups:
+      menores:
+        update-types: [minor, patch]
+  - package-ecosystem: pip
+    directory: /scraper-python
+    schedule:
+      interval: weekly
+    groups:
+      menores:
+        update-types: [minor, patch]
