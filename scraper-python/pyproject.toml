@@ -7,7 +7,7 @@ name = "poc-collector-webscrapper"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-  "pydantic>=2.11,<3",
+  "pydantic>=2.14.4,<3",
   "scrapy>=2.12,<3",
 ]
 
