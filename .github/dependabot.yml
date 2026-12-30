@@ -10,6 +10,8 @@ updates:
         update-types: [minor, patch]
   - package-ecosystem: pip
     directory: /scraper-python
+    # Só mexe no pyproject quando a versão nova sai do intervalo aceito.
+    versioning-strategy: increase-if-necessary
     schedule:
       interval: weekly
     groups:
